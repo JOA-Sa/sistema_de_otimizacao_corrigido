@@ -1,0 +1,44 @@
+# Paleta Nobre: Preto, Cinza e Acentos Esportivos
+
+class AWTheme:
+    BG_ROOT = "#111318"
+    BG_SIDEBAR = "#15181D"
+    BG_PANEL = "#191C22"
+    BG_CARD = "#1F232B"
+    BG_CARD_INNER = "#171A20"
+
+    BORDER_SUBTLE = "#2C313B"
+    BORDER_ACTIVE = "#FF7A00"
+    BORDER_GLOW = "#00E5FF"
+    BORDER_RED = "#FF334B"
+    BORDER_AMBER = "#FF9900"
+
+    ORANGE_ACCENT = "#FF7A00"
+    ORANGE_RGB = (255, 122, 0)
+
+    GREEN_ACCENT = "#00E676"
+    GREEN_RGB = (0, 230, 118)
+
+    YELLOW_ACCENT = "#FFD600"
+    YELLOW_RGB = (255, 214, 0)
+
+    CYAN_ACCENT = "#00E5FF"
+    CYAN_RGB = (0, 229, 255)
+    CYAN_DARK = "#004753"
+    CYAN_HOVER = "#00C2D6"
+
+    RED_ACCENT = "#FF334B"
+    RED_RGB = (255, 51, 75)
+    RED_DARK = "#4D0C14"
+    RED_HOVER = "#D91B31"
+
+    AMBER_ACCENT = "#FF9900"
+    AMBER_RGB = (255, 153, 0)
+
+    TXT_PRIMARY = "#FFFFFF"
+    TXT_SECONDARY = "#A9AFB9"
+    TXT_MUTED = "#6D7480"
+
+    FONT_HEAD = "Segoe UI"
+    FONT_CODE = "Consolas"
+    FONT_BODY = "Segoe UI"

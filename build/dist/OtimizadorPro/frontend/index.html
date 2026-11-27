@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Command Center Boost</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="fx-rail" aria-label="Navegação da tela única">
+      <a class="rail-brand" href="#inicio" aria-label="Ir ao início" title="Command Center Boost"><span>ϟ</span></a>
+      <nav class="rail-nav">
+        <a class="rail-link active" href="#inicio" title="Início" aria-label="Início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></a>
+        <a class="rail-link" href="#hardware" title="Hardware" aria-label="Hardware"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m14 0h3M2 15h3m14 0h3"/></svg></a>
+        <a class="rail-link" href="#temperatura" title="Temperatura" aria-label="Temperatura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z"/><path d="M11 8v9m0 0a2 2 0 1 0 2 2"/></svg></a>
+        <a class="rail-link" href="#memoria" title="Memória" aria-label="Memória"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 9h2v6H7zm4 0h2v6h-2zm4 0h2v6h-2zM7 3v3m5-3v3m5-3v3M7 18v3m5-3v3m5-3v3"/></svg></a>
+        <a class="rail-link" href="#armazenamento" title="Armazenamento" aria-label="Armazenamento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M7 9h10M7 13h6m-6 3h3m7-1.5h.01"/></svg></a>
+        <a class="rail-link" href="#pendrive" title="Downloads de ISO e pendrive" aria-label="Downloads de ISO e pendrive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12-3 3m3-3 3 3M7 10v6a5 5 0 0 0 5 5h3m0 0-3-3m3 3 3-3M7 10H5a2 2 0 1 0 2 2v-2Zm10 0h2a2 2 0 1 1-2 2v-2Z"/></svg></a>
+      </nav>
+      
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <a class="topbar-brand" href="#inicio"><span class="brand-mark">ϟ</span><span><strong>COMMAND CENTER <em>BOOST</em></strong><small>PC CONTROL HUB</small></span></a>
+        <div class="topbar-right"><a class="usb-header-button" href="#pendrive" id="openUsb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12-3 3m3-3 3 3M7 10v6a5 5 0 0 0 5 5h3m0 0-3-3m3 3 3-3M7 10H5a2 2 0 1 0 2 2v-2Zm10 0h2a2 2 0 1 1-2 2v-2Z"/></svg><span>Baixar ISO ou criar pendrive</span><b>↘</b></a><div class="display-controls" aria-label="Tamanho da interface"><button id="zoomOut" title="Diminuir interface" aria-label="Diminuir interface">A−</button><button id="zoomIn" title="Aumentar interface" aria-label="Aumentar interface">A+</button></div><button class="lightweight-toggle" id="lightModeToggle" type="button" aria-pressed="false">Modo leve</button><span class="clock" id="clock">--:--:--</span></div>
+      </header>
+
+      <div class="page-content" id="pageContent">
+        <section class="intro-row" id="inicio">
+          <div class="hero-system panel">
+            <div class="hero-system-copy"><div class="eyebrow"><span class="eyebrow-line"></span>ACTIVE <b>//</b> SYSTEM THEME</div><h1>SISTEMA <em>EM CONTROLE</em></h1><p class="intro-copy">Hardware, desempenho e ajustes em um único cockpit.</p><div class="hero-status"><span><i></i>SISTEMA ATIVO</span><span>MONITORAMENTO LOCAL</span></div></div>
+            <div class="hero-art" aria-hidden="true"><div class="hero-grid"></div><svg viewBox="0 0 560 205" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="screenGlow" x1="0" x2="1"><stop stop-color="#05252a"/><stop offset="1" stop-color="#101a25"/></linearGradient><filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cx="293" cy="182" rx="220" ry="9" fill="#00ead2" opacity=".09"/><rect x="57" y="27" width="276" height="137" rx="8" fill="#090d12" stroke="#34434b" stroke-width="2"/><rect x="65" y="35" width="260" height="121" rx="4" fill="url(#screenGlow)" stroke="#06c9c3" stroke-opacity=".65"/><path d="M77 127h236M77 103h236M77 79h236" stroke="#1a353a" stroke-width="1"/><path d="M83 119 108 112 132 117 154 91 177 104 199 70 218 87 238 82 260 52 280 67 303 48" fill="none" stroke="#03e4cf" stroke-width="2.2" filter="url(#neonGlow)"/><path d="M83 133 108 127 132 132 154 110 177 121 199 96 218 110 238 103 260 78 280 89 303 66v67Z" fill="#04d9cb" opacity=".09"/><circle cx="293" cy="172" r="2" fill="#08e6d4"/><path d="M177 164v13h35v-13m-54 17h73" fill="#1b252d" stroke="#52606b" stroke-width="2"/><rect x="365" y="22" width="91" height="157" rx="10" fill="#0b1117" stroke="#42515a" stroke-width="2"/><rect x="375" y="32" width="71" height="137" rx="6" fill="#101921" stroke="#08b8b5" stroke-opacity=".5"/><circle class="case-fan fan-one" cx="410" cy="75" r="25" fill="#0c141b" stroke="#05d9cd" stroke-opacity=".8" stroke-width="2"/><circle class="case-fan fan-two" cx="410" cy="130" r="25" fill="#0c141b" stroke="#05d9cd" stroke-opacity=".7" stroke-width="2"/><circle cx="410" cy="75" r="4" fill="#08e2d3"/><circle cx="410" cy="130" r="4" fill="#08e2d3"/><path d="M410 54v14m0 14v14m-21-21h14m14 0h14m-21 34v14m0 14v14m-21-21h14m14 0h14" stroke="#63f9eb" stroke-opacity=".55" stroke-width="2"/><path d="M470 43h35m-35 8h24m-24 8h31" stroke="#40505c" stroke-width="2"/><circle cx="491" cy="112" r="16" fill="#101820" stroke="#f51ac9" stroke-opacity=".8"/><circle cx="491" cy="112" r="5" fill="#f51ac9" filter="url(#neonGlow)"/><path d="M480 150h28" stroke="#41535c" stroke-width="2"/><circle cx="515" cy="36" r="3" fill="#00e4a3"/></svg></div>
+            <div class="hero-corner">CCB <span>01 / TELEMETRY</span></div>
+          </div>
+        </section>
+
+        <section class="profile-bar panel" aria-label="Perfis de energia">
+          <div class="profile-current"><span class="profile-icon">ϟ</span><span><small>PERFIL DE ENERGIA</small><strong id="profileLabel">Selecione um perfil</strong></span></div>
+          <div class="profile-stack"><div class="profile-options">
+            <button class="profile-option" data-profile="silent"><svg class="profile-symbol silent-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.7 8.7 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/><path d="m15.5 4 .7 1.6 1.7.7-1.7.7-.7 1.7-.7-1.7-1.6-.7 1.6-.7.7-1.6Z"/></svg><span>Silencioso</span></button>
+            <button class="profile-option" data-profile="balanced"><svg class="profile-symbol balanced-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-4 8h8L7 7Zm10 0-4 8h8l-4-8ZM8 21h8"/></svg><span>Equilibrado</span></button>
+            <button class="profile-option" data-profile="gamer"><svg class="profile-symbol performance-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.2 2.5-8 11h6l-.5 8 8.6-12h-6.1l.0-7Z"/></svg><span>Desempenho</span></button>
+            <button class="profile-option" data-profile="turbo"><svg class="profile-symbol turbo-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.4 2.5c.7 3.4-1.1 4.6-2.6 6.7-1 1.4-1.5 2.7-1.2 4.2.5-1.2 1.3-2.1 2.7-2.9-.4 2.4 1.3 3.2 1.8 4.7.7-1 1-2.2.7-3.5 2.7 1.8 4 4.3 3.5 7-.4 2.4-2.8 4-5.4 4-4.1 0-7.1-2.8-7.1-6.5 0-4.8 4.2-7.5 7.6-13.7Z"/><path d="M12.1 21c-2.1-1.3-2.6-3.4-.5-5.9.1 1.7 1.3 2 1.6 3.2.3 1.2-.2 2.1-1.1 2.7Z"/></svg><span>Máximo</span></button>
+          </div><p class="profile-description" id="profileDescription">Escolha um perfil para ver o que ele altera no Windows.</p></div><button class="button button-secondary restore-profile" id="restoreProfile" title="Aplicar novamente o perfil Equilibrado">Restaurar Equilibrado</button>
+        </section>
+
+        <section class="section-block" aria-labelledby="activityHeading">
+          <div class="section-heading"><div><span class="section-kicker">MONITORAMENTO</span><h2 id="activityHeading">Atividade do sistema</h2></div></div>
+          <div class="metric-grid">
+            <article class="metric-card panel" data-color="green"><div class="metric-top"><span class="metric-icon">ϟ</span><span class="metric-label">PROCESSADOR</span></div><div class="metric-value"><strong id="cpuValue">--.-</strong><span>%</span></div><div class="metric-foot"><span id="cpuCaption">Uso do processador</span><svg class="sparkline" id="cpuChart" viewBox="0 0 220 48" preserveAspectRatio="none"></svg></div></article>
+            <article class="metric-card panel" data-color="cyan"><div class="metric-top"><span class="metric-icon">◈</span><span class="metric-label">PLACA DE VÍDEO</span></div><div class="metric-value"><strong id="gpuValue">--.-</strong><span>%</span></div><div class="metric-foot"><span id="gpuCaption">Uso da GPU</span><svg class="sparkline" id="gpuChart" viewBox="0 0 220 48" preserveAspectRatio="none"></svg></div></article>
+            <article class="metric-card panel" data-color="yellow"><div class="metric-top"><span class="metric-icon">▤</span><span class="metric-label">MEMÓRIA RAM</span></div><div class="metric-value"><strong id="ramValue">--</strong><span>%</span></div><div class="metric-foot"><span id="ramCaption">-- GB em uso</span><svg class="sparkline" id="ramChart" viewBox="0 0 220 48" preserveAspectRatio="none"></svg></div></article>
+            <article class="metric-card panel" data-color="orange"><div class="metric-top"><span class="metric-icon">▱</span><span class="metric-label">DISCO</span></div><div class="metric-value"><strong id="diskValue">--.-</strong><span>MB/s</span></div><div class="metric-foot"><span id="diskCaption">Leitura + gravação</span><svg class="sparkline" id="diskChart" viewBox="0 0 220 48" preserveAspectRatio="none"></svg></div></article>
+          </div>
+        </section>
+
+        <section class="gauge-row panel" aria-label="Resumo do hardware">
+          <div class="gauge-card" data-gauge="cpu"><div class="gauge-ring"><svg viewBox="0 0 120 120"><circle class="gauge-track" cx="60" cy="60" r="50"/><circle class="gauge-progress green-stroke" id="cpuGauge" cx="60" cy="60" r="50"/></svg><div class="gauge-center"><strong id="cpuGaugeValue">--</strong><span>%</span></div></div><div class="gauge-name">CPU</div><div class="gauge-description" id="cpuGaugeHint">CARGA ATUAL</div></div>
+          <div class="gauge-card" data-gauge="gpu"><div class="gauge-ring"><svg viewBox="0 0 120 120"><circle class="gauge-track" cx="60" cy="60" r="50"/><circle class="gauge-progress cyan-stroke" id="gpuGauge" cx="60" cy="60" r="50"/></svg><div class="gauge-center"><strong id="gpuGaugeValue">--</strong><span>%</span></div></div><div class="gauge-name">GPU</div><div class="gauge-description" id="gpuGaugeHint">CARGA ATUAL</div></div>
+          <div class="gauge-card" data-gauge="memory"><div class="gauge-ring"><svg viewBox="0 0 120 120"><circle class="gauge-track" cx="60" cy="60" r="50"/><circle class="gauge-progress yellow-stroke" id="memoryGauge" cx="60" cy="60" r="50"/></svg><div class="gauge-center"><strong id="memoryGaugeValue">--</strong><span>GB</span></div></div><div class="gauge-name">MEMÓRIA</div><div class="gauge-description" id="memoryGaugeHint">-- GB TOTAL</div></div>
+          <div class="gauge-card" data-gauge="fan"><div class="gauge-ring"><svg viewBox="0 0 120 120"><circle class="gauge-track" cx="60" cy="60" r="50"/><circle class="gauge-progress orange-stroke" id="fanGauge" cx="60" cy="60" r="50"/></svg><div class="gauge-center"><strong id="fanGaugeValue">N/D</strong><span id="fanGaugeUnit">%</span></div></div><div class="gauge-name">FAN DA GPU</div><div class="gauge-description" id="fanGaugeHint">AGUARDANDO LEITURA</div></div>
+        </section>
+
+        <section class="section-block divided" id="hardware">
+          <div class="section-heading"><div><span class="section-kicker">02 / SISTEMA</span><h2>Desempenho e hardware</h2></div><span class="section-side-note">INFORMAÇÕES DO DISPOSITIVO</span></div>
+          <div class="hardware-grid">
+            <article class="panel detail-panel"><div class="panel-title"><span class="title-icon">⌘</span><div><h3>Seu hardware</h3><p>Leituras atualizadas automaticamente</p></div></div><div class="spec-row"><span>Processador</span><strong id="cpuName">Detectando…</strong></div><div class="spec-row"><span>Frequência atual</span><strong id="cpuFrequency">-- GHz</strong></div><div class="spec-row"><span>Núcleos / threads</span><strong id="cpuCores">-- / --</strong></div><div class="spec-row spec-row-multi"><span>Placa(s) de vídeo</span><strong class="component-list" id="gpuName">Detectando…</strong></div><div class="spec-row"><span>Frequência da RAM</span><strong id="ramFrequency">Consultando módulos…</strong></div><div class="module-list" id="ramModules"><span>Identificando módulos de memória…</span></div></article>
+            <article class="panel process-panel"><div class="panel-title"><span class="title-icon cyan-icon">≋</span><div><h3>Processos em atividade</h3><p>Ordenados pelo consumo do sistema</p></div><span class="process-refresh">ATUALIZA 5 S</span></div><div class="process-list" id="processList"><div class="process-empty">Carregando processos…</div></div></article>
+          </div>
+        </section>
+
+        <section class="section-block divided" id="temperatura">
+          <div class="section-heading"><div><span class="section-kicker">03 / CONTROLE TÉRMICO</span><h2>Ventoinhas e temperatura</h2></div><span class="section-side-note">DADOS DISPONÍVEIS PELO HARDWARE</span></div>
+          <div class="thermal-grid">
+            <article class="panel temp-card"><span class="temp-icon">♨</span><span class="temp-label">TEMPERATURA DA GPU</span><strong class="temp-value" id="gpuTemp">--<small>°C</small></strong><div class="temp-foot" id="gpuTempHint">Aguardando leitura do sensor</div></article>
+            <article class="panel temp-card"><span class="temp-icon cyan-icon">◈</span><span class="temp-label">CLOCK DO NÚCLEO</span><strong class="temp-value" id="gpuClock">--<small>MHz</small></strong><div class="temp-foot" id="gpuCoreHint">Frequência atual da GPU</div></article>
+            <article class="panel temp-card"><span class="temp-icon purple-icon">▧</span><span class="temp-label">CLOCK DA MEMÓRIA</span><strong class="temp-value" id="gpuMemClock">--<small>MHz</small></strong><div class="temp-foot">Frequência da memória de vídeo</div></article>
+            <article class="panel temp-card"><span class="temp-icon orange-icon">✺</span><span class="temp-label">VENTOINHA DA GPU</span><strong class="temp-value" id="fanPercent">--<small>%</small></strong><div class="temp-foot">Velocidade informada pelo sensor</div></article>
+          </div>
+          <article class="panel power-panel"><div class="power-copy"><span class="title-icon orange-icon">ϟ</span><div><h3>Limite de energia da GPU</h3><p id="powerDescription">Ajuste disponível em placas NVIDIA compatíveis.</p></div></div><div class="power-control"><input type="range" id="powerSlider" min="30" max="350" value="150" disabled><strong id="powerValue">N/D</strong><button class="button button-primary" id="applyPower" disabled>Aplicar</button></div><div class="helper-copy">O controle de velocidade física das ventoinhas depende do suporte do fabricante. A seleção de perfil ajusta o plano de energia e a política térmica do Windows.</div></article>
+        </section>
+
+        <section class="section-block divided" id="memoria">
+          <div class="section-heading"><div><span class="section-kicker">04 / OTIMIZAÇÃO</span><h2>Memória RAM</h2></div><span class="section-side-note">LIMPEZA SOB DEMANDA</span></div>
+          <div class="memory-grid">
+            <article class="panel ram-summary"><div class="panel-title"><span class="title-icon yellow-icon">▤</span><div><h3>Visão da memória</h3><p>Uso atual do sistema</p></div></div><div class="ram-numbers"><div><strong id="ramUsed">-- GB</strong><span>EM USO</span></div><div><strong id="ramFree">-- GB</strong><span>DISPONÍVEL</span></div><div><strong id="ramTotal">-- GB</strong><span>TOTAL</span></div></div><div class="ram-progress"><div id="ramProgress"></div></div><div class="ram-percent-line"><span>Utilização</span><strong id="ramPercentText">--%</strong></div></article>
+            <article class="panel clean-memory"><div class="panel-title"><span class="title-icon green-icon">✳</span><div><h3>Otimização de memória</h3><p>O efeito pode ser temporário e varia conforme o Windows.</p></div></div><div class="check-grid"><label class="check-option"><input type="checkbox" data-memory="processes" checked><span>Memória em processos</span></label><label class="check-option"><input type="checkbox" data-memory="cache" checked><span>Cache do sistema</span></label><label class="check-option"><input type="checkbox" data-memory="modified" checked><span>Páginas modificadas</span></label><label class="check-option"><input type="checkbox" data-memory="standby" checked><span>Lista em espera</span></label><label class="check-option"><input type="checkbox" data-memory="low_standby" checked><span>Espera baixa prioridade</span></label></div><div class="memory-action"><button class="button button-primary" id="cleanMemory">✳ Otimizar memória</button><span id="memoryStatus">A limpeza pode ser executada quando necessário.</span></div></article>
+          </div>
+        </section>
+
+        <section class="section-block divided" id="armazenamento">
+          <div class="section-heading"><div><span class="section-kicker">05 / MANUTENÇÃO</span><h2>Limpeza de armazenamento</h2></div><span class="section-side-note">TEMPORÁRIOS E CACHE</span></div>
+          <article class="panel storage-panel"><div class="storage-toolbar"><div><h3>Arquivos que podem ser removidos</h3><p>Analise o espaço usado antes de iniciar a limpeza.</p></div><div class="storage-actions"><button class="button button-secondary" id="selectAllDisk">Marcar todos</button><button class="button button-secondary" id="scanDisk">⌕ Analisar</button><button class="button button-danger" id="cleanDisk" disabled>Limpar selecionados</button></div></div><div class="disk-summary"><span id="diskStatus">Faça uma análise para estimar o espaço ocupado.</span><strong id="diskTotal">--</strong></div><div class="disk-selection-summary" id="diskSelectionSummary">Analise as categorias para ver o espaço estimado da seleção.</div><div class="disk-items" id="diskTargets"><div class="process-empty">Carregando categorias de limpeza…</div></div><label class="check-option recycle-option"><input type="checkbox" id="emptyRecycle"><span>Esvaziar também a Lixeira do Windows</span></label></article>
+        </section>
+
+
+        <section class="section-block divided usb-section" id="pendrive">
+          <div class="section-heading"><div><span class="section-kicker">WINDOWS MEDIA STUDIO</span><h2>Downloads de ISO e pendrive do Windows</h2></div><span class="section-side-note">FERRAMENTA INTEGRADA AO COMMAND CENTER</span></div>
+          <div class="usb-hero panel"><div class="usb-hero-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h16v16H6zM26 6h16v16H26zM6 26h16v16H6zM26 26h6v6h-6zM36 26h6v6h-6zM26 36h6v6h-6zM36 36h6v6h-6z"/></svg></div><div class="usb-hero-copy"><span class="section-kicker">SETUP GAMER · WINDOWS 10 / 11</span><h3>Sua mídia de instalação, do seu jeito.</h3><p>Selecione uma ISO e um pendrive, personalize a instalação e acompanhe tudo aqui, sem abrir outra janela.</p></div><div class="usb-hero-badge"><strong>01</strong><span>PAINEL<br>INTEGRADO</span></div></div>
+          <div class="usb-work-grid">
+            <article class="panel usb-step-card"><div class="usb-step-heading"><span class="usb-step-number">01</span><div><h3>Escolha o pendrive</h3><p>Confira com atenção a unidade de destino.</p></div><button class="icon-button" id="refreshUsb" title="Atualizar pendrives" aria-label="Atualizar pendrives">↻</button></div><div class="usb-field-label">UNIDADE USB</div><select class="usb-select" id="usbDrive"><option value="">Clique em atualizar para procurar pendrives</option></select><div class="drive-details" id="usbDriveInfo">Nenhuma unidade selecionada</div><div class="usb-format-row"><label class="usb-field-label" for="usbFilesystem">FORMATAR UNIDADE</label><div><select class="usb-select compact-select" id="usbFilesystem"><option value="FAT32">FAT32 · compatível com UEFI</option><option value="NTFS">NTFS · arquivos grandes</option><option value="EXFAT">exFAT</option></select><button class="button button-danger" id="formatUsb" disabled>Formatar</button></div></div><p class="usb-warning">A formatação apaga todos os dados do pendrive.</p></article>
+            <article class="panel usb-step-card iso-panel">
+              <div class="usb-step-heading">
+                <span class="usb-step-number cyan-step">02</span>
+                <div><h3>Baixar uma ISO</h3><p>Escolha um sistema e onde salvar o arquivo.</p></div>
+              </div>
+              <div class="iso-catalog" role="group" aria-label="Downloads de sistemas para PCs de 64 bits">
+                <button type="button" class="iso-choice" data-catalog-id="windows11" aria-label="Baixar Windows 11">
+                  <strong>Windows 11</strong><small>Português (Brasil) · x64</small>
+                </button>
+                <button type="button" class="iso-choice" data-catalog-id="windows10" aria-label="Baixar Windows 10">
+                  <strong>Windows 10</strong><small>Português (Brasil) · x64</small>
+                </button>
+                <button type="button" class="iso-choice" data-catalog-id="ubuntu" aria-label="Baixar Ubuntu Desktop">
+                  <strong>Ubuntu Desktop</strong><small>Linux · LTS</small>
+                </button>
+                <button type="button" class="iso-choice" data-catalog-id="debian" aria-label="Baixar Debian">
+                  <strong>Debian</strong><small>Linux · instalação pela rede</small>
+                </button>
+              </div>
+              <div class="iso-download-status" id="isoDownloadStatus" hidden>
+                <div class="iso-download-header">
+                  <strong id="isoDownloadTitle" role="status"></strong>
+                  <span id="isoDownloadPercent"></span>
+                </div>
+                <progress class="iso-track" id="isoTrack" aria-label="Progresso do download" aria-describedby="isoDownloadMessage" max="100" value="0"></progress>
+                <p id="isoDownloadMessage"></p>
+                <button type="button" class="button button-secondary" id="cancelDownload" hidden>Cancelar download</button>
+                <button type="button" class="button button-secondary" id="downloadMediaTool" hidden>Baixar ferramenta oficial para criar a ISO</button>
+              </div>
+              <p class="driver-note">As ISOs Linux ficam salvas no PC. Para criar um pendrive aqui, use uma ISO do Windows.</p>
+              <label for="isoPath" class="usb-field-label">ISO DO WINDOWS PARA O PENDRIVE</label>
+              <div class="iso-picker-row">
+                <input class="usb-input iso-path" id="isoPath" readonly placeholder="Nenhuma ISO selecionada">
+                <button type="button" class="button button-secondary" id="browseIso">Procurar ISO</button>
+              </div>
+              <details class="direct-download">
+                <summary>Já tenho um link da Microsoft ou um SHA-256</summary>
+                <div class="direct-download-row">
+                  <input class="usb-input" id="isoUrl" aria-label="Link direto da Microsoft" type="url" placeholder="Link HTTPS direto da ISO">
+                  <button type="button" class="button button-secondary" id="downloadIso">Baixar pelo link</button>
+                </div>
+                <label class="usb-field iso-hash-field"><span>SHA-256 OPCIONAL DA ISO DO WINDOWS</span>
+                  <input class="usb-input" id="isoSha256" maxlength="64" spellcheck="false" autocomplete="off" placeholder="64 caracteres hexadecimais">
+                </label>
+                <p class="driver-note">O código informado é conferido ao baixar pelo link ou preparar o pendrive.</p>
+              </details>
+            </article>
+          </div>
+          <article class="panel usb-config-panel"><div class="usb-step-heading"><span class="usb-step-number purple-step">03</span><div><h3>Personalize a instalação</h3><p>Essas opções serão gravadas no autounattend.xml junto da mídia.</p></div><div class="preset-actions"><button class="preset-button gamer-preset" data-usb-preset="gamer">⚡ Perfil gamer</button><button class="preset-button" data-usb-preset="light">✦ Essencial</button><button class="preset-button" data-usb-preset="clear">Limpar opções</button></div></div><div class="usb-profile-grid"><label class="usb-field"><span>VERSÃO DO WINDOWS</span><select class="usb-select" id="usbWinVersion"><option value="11">Windows 11 · 64 bits</option><option value="10">Windows 10 · 64 bits</option></select></label><label class="usb-field"><span>NOME DA CONTA LOCAL</span><input class="usb-input" id="usbUsername" value="Gamer" maxlength="20"></label><label class="usb-field"><span>NOME DO COMPUTADOR</span><input class="usb-input" id="usbComputerName" value="PC-OTIMIZADO" maxlength="15"></label><label class="usb-field"><span>SENHA (OPCIONAL)</span><input class="usb-input" id="usbPassword" type="password" placeholder="Deixe em branco para não definir"></label></div><p class="usb-warning password-warning">Recomendamos definir uma senha forte. A senha informada será gravada em texto puro no autounattend.xml e permanecerá no pendrive. Se deixar em branco, a conta local será criada sem senha.</p><details class="usb-advanced"><summary>Opções avançadas e instalação de aplicativos</summary><div class="usb-settings-groups" id="usbSettingsGroups"></div><div class="winget-heading"><div><h4>Aplicativos pós-instalação</h4><p>Serão instalados pelo winget quando o Windows iniciar.</p></div><div class="winget-actions"><button class="preset-button" data-winget-preset="gamer">Kit gamer</button><button class="preset-button" data-winget-preset="productivity">Kit produtividade</button><button class="preset-button" data-winget-preset="all">Todos</button><button class="preset-button" data-winget-preset="none">Nenhum</button></div></div><div class="winget-groups" id="wingetGroups"></div><label class="usb-field custom-winget"><span>OUTROS IDs DO WINGET · SEPARE POR VÍRGULA</span><input class="usb-input" id="customWinget" placeholder="Ex.: RiotGames.RiotClient, GIMP.GIMP"></label></details></article>
+          <article class="panel usb-driver-panel"><div class="usb-step-heading"><span class="usb-step-number cyan-step">04</span><div><h3>Drivers de rede e vídeo</h3><p>Adicione pacotes offline para o Windows instalar drivers compatíveis com o PC.</p></div></div><div class="driver-selection-grid"><div class="driver-choice"><div class="driver-choice-title"><strong>Rede e Wi-Fi</strong><span>INF · LAN / WLAN</span></div><div class="driver-path-row"><input class="usb-input" id="networkDriverPath" readonly placeholder="Nenhuma pasta selecionada"><button class="button button-secondary" id="selectNetworkDrivers">Selecionar pasta</button><button class="icon-button driver-clear" id="clearNetworkDrivers" title="Remover pasta de drivers de rede" aria-label="Remover pasta de drivers de rede">×</button></div><div class="driver-folder-info" id="networkDriverInfo">Selecione uma pasta extraída do Wi-Fi ou da placa-mãe; subpastas também são lidas.</div></div><div class="driver-choice"><div class="driver-choice-title"><strong>Vídeo AMD / NVIDIA</strong><span>INF · Radeon / GeForce</span></div><div class="driver-path-row"><input class="usb-input" id="videoDriverPath" readonly placeholder="Nenhuma pasta selecionada"><button class="button button-secondary" id="selectVideoDrivers">Selecionar pasta</button><button class="icon-button driver-clear" id="clearVideoDrivers" title="Remover pasta de drivers de vídeo" aria-label="Remover pasta de drivers de vídeo">×</button></div><div class="driver-folder-info" id="videoDriverInfo">Use uma pasta com arquivos .INF. AMD e NVIDIA podem ficar em subpastas dentro dela.</div></div></div><p class="driver-note">Use pacotes oficiais extraídos com arquivos .INF. O Windows só instala drivers compatíveis com o hardware. Criar a mídia ou gravar a configuração no pendrive também copia os pacotes; salvar apenas o XML no PC não copia os drivers. Instaladores .EXE não são executados.</p><div class="official-links driver-links"><a href="https://www.amd.com/en/support/download/drivers.html" target="_blank" rel="noreferrer">Suporte AMD ↗</a><a href="https://www.nvidia.com/en-us/drivers/" target="_blank" rel="noreferrer">Drivers NVIDIA ↗</a></div></article>
+          <article class="panel usb-actions-panel"><div class="usb-step-heading"><span class="usb-step-number orange-step">05</span><div><h3>Gerar e aplicar</h3><p>Revise o destino e as opções antes de iniciar.</p></div></div><div class="usb-progress-track"><div id="usbProgressBar"></div></div><div class="usb-progress-meta"><span id="usbStatusMessage">Pronto para criar sua mídia de instalação.</span><strong id="usbPercent">0%</strong></div><div class="usb-final-actions"><button class="button button-secondary" id="previewXml">Pré-visualizar XML</button><button class="button button-secondary" id="saveXml">Salvar XML no PC</button><button class="button button-secondary" id="injectUsb" disabled>Gravar configuração</button><button class="button button-primary usb-create-button" id="createUsb" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12-3 3m3-3 3 3M7 10v6a5 5 0 0 0 5 5h3m0 0-3-3m3 3 3-3M7 10H5a2 2 0 1 0 2 2v-2Zm10 0h2a2 2 0 1 1-2 2v-2Z"/></svg>CRIAR MÍDIA BOOTÁVEL</button></div></article>
+          <dialog class="xml-dialog" id="xmlDialog"><div class="xml-dialog-head"><div><span class="section-kicker">RESPOSTA AUTOMÁTICA</span><h3>autounattend.xml</h3></div><button class="icon-button" id="closeXml" aria-label="Fechar pré-visualização">×</button></div><pre id="xmlPreviewContent"></pre></dialog>
+        </section>
+        <footer class="page-footer"><span>COMMAND CENTER BOOST <b>·</b> PERFORMANCE SUITE</span><span>Todos os dados são processados localmente</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
