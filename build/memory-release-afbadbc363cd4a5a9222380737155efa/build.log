@@ -1,0 +1,107 @@
+209 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+209 INFO: Python: 3.14.5
+224 INFO: Platform: Windows-11-10.0.26300-SP0
+224 INFO: Python environment: C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\build\venv
+237 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido',
+ 'C:\\Users\\vcads\\AppData\\Local\\Python\\pythoncore-3.14-64\\python314.zip',
+ 'C:\\Users\\vcads\\AppData\\Local\\Python\\pythoncore-3.14-64\\DLLs',
+ 'C:\\Users\\vcads\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib',
+ 'C:\\Users\\vcads\\AppData\\Local\\Python\\pythoncore-3.14-64',
+ 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv',
+ 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages',
+ 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido']
+753 INFO: Appending 'datas' from .spec
+754 INFO: checking Analysis
+799 INFO: Building because C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\ui\web_api.py changed
+799 INFO: Looking for Python shared library...
+799 INFO: Using Python shared library: C:\Users\vcads\AppData\Local\Python\pythoncore-3.14-64\python314.dll
+799 INFO: Running Analysis Analysis-00.toc
+799 INFO: Target bytecode optimization level: 0
+799 INFO: Initializing module dependency graph...
+802 INFO: Initializing module graph hook caches...
+898 INFO: Analyzing modules for base_library.zip ...
+2697 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3366 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3662 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3876 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3899 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+7510 INFO: Caching module dependency graph...
+7557 INFO: Analyzing C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\main.py
+7598 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+7681 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+7693 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+7746 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+7752 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+8350 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8391 INFO: Processing standard module hook 'hook-webview.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\webview\\__pyinstaller'
+8575 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9445 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9570 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10494 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10500 INFO: SetuptoolsInfo: initializing cached setuptools info...
+11764 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+11993 INFO: Processing standard module hook 'hook-clr.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\pythonnet\\_pyinstaller'
+12048 INFO: Processing standard module hook 'hook-clr_loader.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+12246 INFO: Processing standard module hook 'hook-pycparser.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+12527 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+12551 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+12596 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+12598 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+12608 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+12608 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+12778 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+12806 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13291 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+13297 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13313 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13314 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+14036 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14038 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+15156 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15157 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+16483 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+16715 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17034 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+17389 INFO: Processing module hooks (post-graph stage)...
+17390 WARNING: Hidden import "pycparser.lextab" not found!
+17390 WARNING: Hidden import "pycparser.yacctab" not found!
+17483 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks'
+17497 INFO: Performing binary vs. data reclassification (948 entries)
+17934 INFO: Looking for ctypes DLLs
+18018 INFO: Analyzing run-time hooks ...
+18021 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18026 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18032 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18037 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18039 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\vcads\\OneDrive\\Documentos\\sistema_de_otimizacao_corrigido\\build\\venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18075 INFO: Creating base_library.zip...
+18099 INFO: Looking for dynamic libraries
+18765 INFO: Extra DLL search directories (AddDllDirectory): []
+18765 INFO: Extra DLL search directories (PATH): []
+20302 INFO: Warnings written to C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\build\memory-release-afbadbc363cd4a5a9222380737155efa\work\OtimizadorPro\warn-OtimizadorPro.txt
+20372 INFO: Graph cross-reference written to C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\build\memory-release-afbadbc363cd4a5a9222380737155efa\work\OtimizadorPro\xref-OtimizadorPro.html
+20454 INFO: checking PYZ
+20507 INFO: Building because C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\core\iso_catalog.py changed
+20507 INFO: Building PYZ (ZlibArchive) C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\build\memory-release-afbadbc363cd4a5a9222380737155efa\work\OtimizadorPro\PYZ-00.pyz
+20992 INFO: Building PYZ (ZlibArchive) C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\build\memory-release-afbadbc363cd4a5a9222380737155efa\work\OtimizadorPro\PYZ-00.pyz completed successfully.
+21016 INFO: checking PKG
+21018 INFO: Building because C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\build\memory-release-afbadbc363cd4a5a9222380737155efa\work\OtimizadorPro\PYZ-00.pyz changed
+21018 INFO: Building PKG (CArchive) OtimizadorPro.pkg
+21045 INFO: Building PKG (CArchive) OtimizadorPro.pkg completed successfully.
+21047 INFO: Bootloader C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\build\venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+21047 INFO: checking EXE
+21050 INFO: Rebuilding EXE-00.toc because pkg is more recent
+21050 INFO: Building EXE from EXE-00.toc
+21051 INFO: Copying bootloader EXE to C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\build\memory-release-afbadbc363cd4a5a9222380737155efa\work\OtimizadorPro\OtimizadorPro.exe
+21059 INFO: Copying icon to EXE
+21067 INFO: Copying 0 resources to EXE
+21067 INFO: Embedding manifest in EXE
+21073 INFO: Appending PKG archive to EXE
+21079 INFO: Fixing EXE headers
+21197 INFO: Building EXE from EXE-00.toc completed successfully.
+21210 INFO: checking COLLECT
+21227 INFO: Removing dir C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\build\memory-release-afbadbc363cd4a5a9222380737155efa\dist\OtimizadorPro
+21972 INFO: Building COLLECT COLLECT-00.toc
+25862 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+25889 INFO: Build complete! The results are available in: C:\Users\vcads\OneDrive\Documentos\sistema_de_otimizacao_corrigido\build\memory-release-afbadbc363cd4a5a9222380737155efa\dist

@@ -13,6 +13,7 @@ import time
 
 import psutil
 
+from core.gpu_tuning import GpuTuning
 from core.disk_cleaner import DiskCleaner
 from core.hardware_control import HardwareController
 from core.memory_cleaner import WinMemoryCleanerNative, get_ram_status
@@ -27,6 +28,7 @@ class SystemAPI:
     PROCESS_REFRESH_SECONDS = 5
 
     def __init__(self, user_profile_path=None):
+        self.gpu_tuning = GpuTuning()
         self.hardware = HardwareController()
         self.memory_cleaner = WinMemoryCleanerNative()
         self.disk_cleaner = DiskCleaner(user_profile_path)
@@ -60,6 +62,18 @@ class SystemAPI:
         threading.Thread(target=self._process_loop, name="process-telemetry", daemon=True).start()
         threading.Thread(target=self._components_loop, name="hardware-identification", daemon=True).start()
 
+    def apply_gpu_offset(self, domain, value):
+        return self.gpu_tuning.set_offset(domain, value)
+
+    def apply_gpu_clock(self, mhz):
+        return self.gpu_tuning.set_clock(mhz)
+
+    def apply_gpu_curve(self, low, high):
+        return self.gpu_tuning.set_curve(low, high)
+
+    def restore_gpu_controls(self):
+        return self.gpu_tuning.restore()
+
     def get_snapshot(self):
         with self._lock:
             return dict(self._snapshot)
@@ -81,7 +95,9 @@ class SystemAPI:
         while True:
             started = time.monotonic()
             try:
+                self.gpu_tuning.tick()
                 gpu = self.hardware.get_gpu_info()
+                gpu["tuning"] = self.gpu_tuning.status()
                 with self._cache_lock:
                     self._gpu_cache = gpu
             except Exception:
@@ -271,8 +287,10 @@ $memory = @(Get-CimInstance -ClassName Win32_PhysicalMemory -ErrorAction Silentl
             details = []
             failures = []
             if options.get("processes"):
-                count = self.memory_cleaner.empty_process_working_sets()
-                details.append("Memória de processos otimizada em " + str(count) + " programas.")
+                result = self.memory_cleaner.process_results()
+                details.append(f"Processos atendidos: {result.Completed}. Acesso negado: {result.Denied}. Outras falhas: {result.OtherFailures}.")
+                if not result.Completed or result.OtherFailures:
+                    failures.append("processos")
             if options.get("cache"):
                 ok = self.memory_cleaner.empty_system_working_set()
                 details.append("Cache do sistema " + ("limpo." if ok else "não pôde ser limpo."))
@@ -298,6 +316,8 @@ $memory = @(Get-CimInstance -ClassName Win32_PhysicalMemory -ErrorAction Silentl
             return {
                 "ok": not failures,
                 "available_gain_mb": available_gain,
+                "delta_mb": round((after["raw_avail"] - before["raw_avail"]) / 1048576, 1),
+                "before": before,
                 "details": details,
                 "failed_actions": failures,
                 "ram": after,
@@ -715,7 +735,7 @@ $memory = @(Get-CimInstance -ClassName Win32_PhysicalMemory -ErrorAction Silentl
             try:
                 source, checksum = url, expected_sha256
                 if catalog_id:
-                    detail = " A Microsoft pode levar alguns minutos para gerar o link." if entry["family"] == "windows" else ""
+                    detail = " A Microsoft está preparando a imagem em português do Brasil." if entry["family"] == "windows" else ""
                     progress(f"Obtendo o link oficial de {name}…{detail}")
                     source, checksum = resolve_iso(catalog_id, self.iso_downloader.check_cancel)
                 self.iso_downloader.check_cancel()

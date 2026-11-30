@@ -83,7 +83,13 @@ def main():
 
     if not is_admin():
         extra_args = ["--user-profile", user_profile_path] if user_profile_path else []
-        request_admin_elevation(extra_args=extra_args)
+        if not request_admin_elevation(extra_args=extra_args):
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(
+                None, "O Windows não autorizou a abertura como administrador. "
+                "Abra o aplicativo novamente para tentar de novo.", "Command Center Boost", 0x30
+            )
+            raise SystemExit(1)
         return
     else:
         enable_memory_privileges()

@@ -34,7 +34,7 @@ const profileDescriptions={
   silent:'Plano Economizador do Windows. A resposta das ventoinhas continua sob controle do fabricante.',
   balanced:'Plano Equilibrado do Windows para uso diário. Use este perfil para restaurar a configuração recomendada.',
   gamer:'Plano de alto desempenho e política térmica ativa do Windows. Não força a rotação física das ventoinhas.',
-  turbo:'Plano Ultimate Performance quando disponível; em GPUs NVIDIA compatíveis também aplica o limite de energia suportado.'
+  turbo:'Ativa o plano de alto desempenho disponível no Windows. Você escolhe o limite de potência no console da GPU.'
 }
 ;
 const $=id=>document.getElementById(id);
@@ -70,7 +70,7 @@ function renderMetric(key){
   if(!svg||!visible.length)return;
   const w=220,
   h=48,
-  max=Math.max(10,...visible)*1.16;
+  max=key === 'disk' ? Math.max(10,...visible)*1.16 : 100;
   const coords=visible.map((v,i)=>{
     const x=w-((visible.length-1-i)/Math.max(1,chartRange-1))*w;const y=h-4-(clamp(v,0,max)/max)*(h-9);return [x,y]
   }
@@ -94,7 +94,15 @@ function setProfile(profile){
   setText('profileLabel',profileNames[profile]||'Selecione um perfil');
   setText('profileDescription',profileDescriptions[profile]||'Escolha um perfil para ver o que ele altera no Windows.')
 }
+const renderedLists = new Map();
+function listChanged(key, items) {
+  const signature = JSON.stringify(items);
+  if (renderedLists.get(key) === signature) return false;
+  renderedLists.set(key, signature);
+  return true;
+}
 function renderProcesses(items){
+  if (!listChanged('processes', items)) return;
   const root=$('processList');
   if(!items||!items.length){
     root.innerHTML = '<div class="process-empty">Nenhum processo ativo disponível.</div>';
@@ -117,6 +125,7 @@ function escapeHtml(value){
 function renderSnapshot(data) {
   if (!data || !data.ready) return;
   lastSnapshot = data;
+  if (data.gpu?.tuning) showGpuTuning(data.gpu.tuning);
   const cpu = data.cpu || {
   }
   ;
@@ -143,22 +152,19 @@ function renderSnapshot(data) {
   }
   ] : []);
   setText('cpuValue', fmt(cpuPct, 1));
-  setText('cpuCaption', compactName(components.cpu_name || cpu.name || 'Processador', 23) + ' · ' + fmt(cpu.current_ghz, 2) + ' GHz');
+  setText('cpuCaption', (components.cpu_name || cpu.name || 'Processador') + ' · ' + fmt(cpu.current_ghz, 2) + ' GHz');
   $('cpuCaption').title = components.cpu_name || cpu.name || '';
   setMetric('cpu', cpuPct);
   setText('cpuGaugeValue', fmt(cpuPct, 0));
   setGauge('cpuGauge', cpuPct);
   setText('gpuValue', gpuPct === null ? 'N/D' : fmt(gpuPct, 1));
-  const gpuCaption = gpuDevices.map(item => compactName(item.name, 17) + ' · ' + item.type.toLowerCase()).join(' + ') || 'GPU não identificada';
+  const gpuCaption = gpuDevices.map(item => item.name + ' · ' + item.type.toLowerCase()).join(' + ') || 'GPU não identificada';
   setText('gpuCaption', gpuCaption);
   $('gpuCaption').title = gpuDevices.map(item => item.name + ' · ' + item.type).join(' | ');
   setMetric('gpu', gpuPct || 0);
   setText('gpuGaugeValue', gpuPct === null ? 'N/D' : fmt(gpuPct, 0));
   setGauge('gpuGauge', gpuPct || 0);
-  const ramSpeeds = [...new Set((components.ram_modules || []).map(item => Number(item.speed_mhz)).filter(Boolean))];
-  setText('ramValue', fmt(ramPct, 0));
-  setText('ramCaption', ramSpeeds.length ? ramSpeeds.join(' / ') + ' MHz RAM' : fmt(ram.used_gb, 1) + ' GB em uso');
-  $('ramCaption').title = components.ram_frequency_label || '';
+  setText('ramCaption', fmt(ram.used_gb, 1) + ' de ' + fmt(ram.total_gb, 1) + ' GB em uso');
   setMetric('ram', ramPct);
   setText('memoryGaugeValue', fmt(ram.used_gb, 1));
   setText('memoryGaugeHint', fmt(ram.total_gb, 1) + ' GB TOTAL');
@@ -173,7 +179,7 @@ function renderSnapshot(data) {
   setText('cpuCores', (cpu.cores_physical || '--') + ' / ' + (cpu.cores_logical || '--'));
   setText('ramFrequency', components.ram_frequency_label || 'Frequência não informada pelo firmware');
   const modules = components.ram_modules || [];
-  $('ramModules').innerHTML = modules.length ? modules.map(item => {
+  if (listChanged('ramModules', modules)) $('ramModules').innerHTML = modules.length ? modules.map(item => {
     const label = [item.name, item.manufacturer, item.part_number].filter(Boolean).join(' · ');
     const detail = fmt(item.capacity_gb, 0) + ' GB ' + item.type + (item.speed_mhz ? ' · ' + item.speed_mhz + ' MHz' : '');
     return `
@@ -184,7 +190,7 @@ function renderSnapshot(data) {
     `;
   }
   ).join('') : '<span>Módulos físicos não identificados.</span>';
-  $('gpuName').innerHTML = gpuDevices.length ? gpuDevices.map(item => {
+  if (listChanged('gpuName', gpuDevices)) $('gpuName').innerHTML = gpuDevices.length ? gpuDevices.map(item => {
     const typeClass = item.type === 'Integrada' ? 'integrated' : item.type === 'Dedicada' ? 'dedicated' : '';
     return `
       <span class="component-name">
@@ -287,22 +293,23 @@ async function cleanMemory() {
   setText('memoryStatus', 'Aguarde enquanto o Windows executa a limpeza.');
   try {
     const result = await window.pywebview.api.clean_memory(options);
-    const gain = fmt(result.available_gain_mb, 1);
-    if (result.ok) {
-      setText('memoryStatus', 'Disponibilidade aumentou ' + gain + ' MB durante a medição; o valor pode variar novamente.');
-      toast('Otimização concluída · +' + gain + ' MB disponíveis na medição.');
-    }
-    else {
-      const failed = (result.failed_actions || []).join(', ');
-      setText('memoryStatus', 'Concluído parcialmente. Falhas: ' + (failed || 'algumas ações não foram aplicadas.') + ' Disponibilidade medida: +' + gain + ' MB.');
-      toast('A otimização foi concluída parcialmente.', 'error');
-    }
+    const delta = (result.delta_mb > 0 ? '+' : '') + fmt(result.delta_mb, 1);
+    setText('memoryBefore', fmt(result.before.free_gb, 2) + ' GB');
+    setText('memoryAfter', fmt(result.ram.free_gb, 2) + ' GB');
+    setText('memoryDelta', delta + ' MB');
+    setText('memoryDetails', result.details.join(' '));
+    $('memoryResult').hidden = false;
+    $('memoryDetails').hidden = false;
+    setText('memoryStatus', result.ok ? 'Limpeza concluída.' : 'Limpeza concluída com falhas.');
+    $('memoryStatus').classList.toggle('memory-warning', !result.ok);
+    toast(result.ok ? 'Limpeza concluída.' : 'Limpeza concluída com falhas.', result.ok ? undefined : 'error');
     if (result.ram) renderSnapshot({
       ...lastSnapshot, ready: true, ram: result.ram 
     }
     );
   }
   catch (error) {
+    $('memoryStatus').classList.add('memory-warning');
     setText('memoryStatus', 'Falha ao executar a limpeza.');
     toast('Não foi possível concluir a otimização de memória.', 'error');
   }
@@ -854,7 +861,65 @@ function stopPolling() {
   snapshotTimer = null;
   usbStatusTimer = null;
 }
+function showGpuTuning(state) {
+  setText('gpuTarget', state.name || 'Driver NVIDIA compatível indisponível.');
+  $('clockControls').disabled = !state.max_clock;
+  $('clockTarget').max = state.max_clock || 0;
+  $('clockDial').max = state.max_clock || 1;
+  if (!$('clockTarget').value && state.max_clock && lastSnapshot?.gpu?.gpu_clock_mhz > 0) {
+    $('clockTarget').value = Math.min(state.max_clock, lastSnapshot.gpu.gpu_clock_mhz);
+  }
+  $('clockDial').value = $('clockTarget').value || 1;
+  $('clockTarget').placeholder = state.max_clock ? 'Até ' + state.max_clock : 'N/D';
+  for (const domain of ['core', 'memory']) {
+    const info = state.offsets?.[domain];
+    $(domain + 'OffsetGroup').disabled = !info;
+    if (!info) continue;
+    const input = $(domain + 'Offset');
+    input.min = info.minimum;
+    input.max = info.maximum;
+    if (input.dataset.observed !== String(info.value)) {
+      input.value = info.value;
+      input.dataset.observed = String(info.value);
+    }
+    setText(domain + 'OffsetRead', info.value + ' MHz');
+    input.title = 'Faixa do driver: ' + info.minimum + ' a ' + info.maximum + ' MHz';
+  }
+  $('curveControls').disabled = !state.fans;
+  $('gpuRestore').disabled = !state.active;
+  setText('gpuTuneStatus', state.message || '');
+}
 function init() {
+  $('clockDial').oninput = () => { $('clockTarget').value = $('clockDial').value; };
+  $('clockTarget').oninput = () => { $('clockDial').value = $('clockTarget').value; };
+  function previewFan(event) {
+    const low = $('fanLow'), high = $('fanHigh');
+    if (+low.value > +high.value) {
+      if (event.target === low) high.value = low.value;
+      else low.value = high.value;
+    }
+    const y = percent => 128 - percent * 1.12;
+    setText('lowPct', low.value + '%');
+    setText('highPct', high.value + '%');
+    $('lowPoint').setAttribute('cy', y(low.value));
+    $('highPoint').setAttribute('cy', y(high.value));
+    $('fanLine').setAttribute('points', '36,' + y(low.value) + ' 198.5,' + y(high.value) + ' 296,16');
+  }
+  $('fanLow').oninput = $('fanHigh').oninput = previewFan;
+  const tuningAction = async (action) => {
+    try { showGpuTuning(await action()); }
+    catch { setText('gpuTuneStatus', 'Falha ao consultar o controle da GPU.'); }
+  };
+  for (const domain of ['core', 'memory']) {
+    $(domain + 'OffsetApply').onclick = () => {
+      const input = $(domain + 'Offset');
+      if (input.value && input.reportValidity()) tuningAction(() => window.pywebview.api.apply_gpu_offset(domain, Number(input.value)));
+    };
+  }
+  $('applyClock').onclick = () => tuningAction(() => window.pywebview.api.apply_gpu_clock(Number($('clockTarget').value)));
+  $('applyCurve').onclick = () => tuningAction(() => window.pywebview.api.apply_gpu_curve(Number($('fanLow').value), Number($('fanHigh').value)));
+  $('gpuRestore').onclick = () => tuningAction(() => window.pywebview.api.restore_gpu_controls());
+
   try {
     const savedZoom = Number(localStorage.getItem('ccb-ui-zoom'));
     if (savedZoom >= 0.9 && savedZoom <= 1.2) uiZoom = savedZoom;
