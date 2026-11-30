@@ -1,3 +1,4 @@
+import math
 import csv
 import io
 import os
@@ -188,6 +189,10 @@ class HardwareController:
                     readings = dict(zip(fields, (value.strip() for value in rows[0])))
                     if len(readings) != len(fields):
                         continue
+                    minimum = _parse_float(readings.get("power.min_limit"))
+                    maximum = _parse_float(readings.get("power.max_limit"))
+                    current = _parse_float(readings.get("power.limit"))
+                    power_known = all(math.isfinite(v) for v in (minimum, maximum, current)) and 0 < minimum <= current <= maximum
                     return {
                         "vendor": "NVIDIA",
                         "index": _parse_int(readings.get("index"), default=0),
@@ -200,10 +205,10 @@ class HardwareController:
                         "gpu_clock_mhz": _parse_int(readings.get("clocks.current.graphics"), default=None),
                         "mem_clock_mhz": _parse_int(readings.get("clocks.current.memory"), default=None),
                         "power_watts": _parse_float(readings.get("power.draw"), default=0.0),
-                        "power_limit_watts": _parse_float(readings.get("power.limit"), default=0.0),
-                        "power_max_watts": _parse_float(readings.get("power.max_limit"), default=300.0),
-                        "power_min_watts": _parse_float(readings.get("power.min_limit"), default=30.0),
-                        "supports_oc": fields == full_fields,
+                        "power_limit_watts": current if power_known else 0,
+                        "power_max_watts": maximum if power_known else 0,
+                        "power_min_watts": minimum if power_known else 0,
+                        "supports_oc": power_known and math.ceil(minimum) <= math.floor(maximum),
                     }
                 except Exception:
                     continue
@@ -306,12 +311,6 @@ class HardwareController:
                     if self._run_powercfg(*arguments).returncode != 0:
                         return False
 
-                if self.has_nvidia and profile == "turbo":
-                    gpu = self.get_gpu_info()
-                    max_w = int(gpu.get("power_max_watts", 0))
-                    if gpu.get("supports_oc") and (max_w <= 0 or not self.set_nvidia_power_limit(max_w)):
-                        return False
-
                 return True
             else:
                 return False
@@ -337,13 +336,14 @@ class HardwareController:
             gpu = self.get_gpu_info()
             if not gpu.get("supports_oc"):
                 return False
-            min_w = int(gpu.get("power_min_watts", 30)) or 30
-            max_w = int(gpu.get("power_max_watts", 350)) or 350
-            clamped_watts = max(min_w, min(watts, max_w))
+            min_w = math.ceil(gpu["power_min_watts"])
+            max_w = math.floor(gpu["power_max_watts"])
+            if not min_w <= watts <= max_w:
+                return False
 
             gpu_index = int(gpu.get("index", 0))
             res = subprocess.run(
-                [self.nvidia_smi_path, "-i", str(gpu_index), "-pl", str(clamped_watts)],
+                [self.nvidia_smi_path, "-i", str(gpu_index), "-pl", str(watts)],
                 capture_output=True,
                 text=True,
                 timeout=10,

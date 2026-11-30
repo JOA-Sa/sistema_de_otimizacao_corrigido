@@ -70,7 +70,13 @@ if ($LASTEXITCODE -ne 0) {
     throw "Não foi possível instalar as dependências de compilação."
 }
 
+$memorySource = Join-Path $projectRoot "core\MemoryCleaner.cs"
+$memoryDll = Join-Path $buildRoot "MemoryCleaner.dll"
+& "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:library "/out:$memoryDll" $memorySource
+if ($LASTEXITCODE -ne 0) { throw "Falha ao compilar o Memory Cleaner." }
+
 $pyinstallerArgs = @(
+    "--add-data", "${memoryDll};core",
     "--noconfirm",
     "--clean",
     "--windowed",

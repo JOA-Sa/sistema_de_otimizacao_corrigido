@@ -52,13 +52,14 @@ _READ_FORM = r"""
 (() => {
   if (location.hostname !== 'www.microsoft.com' || document.readyState !== 'complete') return null;
   if (/access denied|request rejected/i.test(document.title)) return {error: true};
-  const anchors = document.querySelectorAll('#download-links a[href], a[href*=".iso?"]');
+  const anchors = document.querySelectorAll('a[href]');
+  const checksum = Array.from(document.querySelectorAll('tr')).find(row =>
+    /(?:Brazilian Portuguese|Portuguese\s*\(Brazil\))\s*64.bit/i.test(row.cells[0]?.textContent || ''))
+    ?.cells[1]?.textContent.trim();
   for (const a of anchors) {
-    const u = new URL(a.href);
+    const u = new URL(a.href, document.baseURI);
     if (!/\.iso$/i.test(u.pathname) || !/x64/i.test(u.pathname)) continue;
-    const row = Array.from(document.querySelectorAll('tr')).find(r =>
-      /Brazilian Portuguese\s*64.bit/i.test(r.cells[0]?.textContent || ''));
-    return {url: u.href, hash: row?.cells[1]?.textContent.trim() || ''};
+    if (checksum && /^[a-f0-9]{64}$/i.test(checksum)) return {url: u.href, hash: checksum};
   }
   if (document.querySelector('[data-ccb-submitted]') && [...document.querySelectorAll('#errorModalMessage')].some(e =>
       e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && e.textContent.trim()))
@@ -75,7 +76,7 @@ _READ_FORM = r"""
     button.click();
   }
   choose('product-edition', 'submit-product-edition', t => /Windows (?:10|11)/i.test(t) && !/arm/i.test(t));
-  choose('product-languages', 'submit-sku', t => /Brazilian Portuguese|Portuguese\s*\(Brazil\)/i.test(t));
+  choose('product-languages', 'submit-sku', t => /Brazilian Portuguese|Portuguese\s*\(Brazil(?:ian)?\)|Português\s*\(Brasil\)/i.test(t));
   return null;
 })()
 """
